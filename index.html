@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Medal</title>
+</head>
+<style>
+   *{
+   margin:0px;
+   padding:0px;
+   box-sizing:border-box;
+   }
+   html, body{
+   height:100%;
+   }
+   body{
+   width:100%;
+   min-height:100vh;
+   font-family:sans-serif;
+   }
+
+   :root{
+   --stack-count: 4;
+   }
+
+   /* Стек секций: визуально страница стоит на месте, а слои меняются по скроллу */
+   #stack-scroll{
+   height: calc(var(--stack-count) * 100vh);
+   }
+   #stack-stage{
+   position: sticky;
+   top: 0;
+   height: 100vh;
+   overflow: hidden;
+   }
+   .section {
+      position: absolute;
+      inset: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border-bottom: 1px solid #ccc;
+      will-change: transform, opacity, filter;
+   }
+   .section-1 {
+      background-color: #f0f0f0;
+   }
+   .section-2 {
+      background-color: gray;
+   }
+   .section-3 {
+      background-color: slateblue;
+   }
+   .section-4 {
+      background-color: brown;
+      color: #ccc;
+   }
+</style>
+<body>
+   <div id="stack-scroll">
+      <div id="stack-stage">
+         <div class="section section-1">Section 1</div>
+         <div class="section section-2">Section 2</div>
+         <div class="section section-3">Section 3</div>
+         <div class="section section-4">Section 4</div>
+      </div>
+   </div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollSmoother.min.js"></script> -->
+
+   <!-- <script src="vendor/gsap/gsap.min.js"></script>
+   <script src="vendor/gsap/ScrollTrigger.min.js"></script> -->
+   <script src="script.js"></script>
+</body>
+</html>
